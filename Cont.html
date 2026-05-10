@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato</title>
+
+    <style>
+        body {
+            margin: 20px;
+            font-family: "Times New Roman", serif;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #ffffff; font-size: 30px;border: 1px solid #000000;padding: 10px;background-color: #000000;text-align: center;
+        }
+
+
+        h2, h3, h4 {
+            color: #000000;font-size: 20px;border: 1px solid #000000;padding: 5px;background-color: #8a8989ce;text-align: center;
+        }
+
+   
+        img {
+            border: 2px solid #000000;padding: 5px;background-color: #00000046;width: 250px;display: block;margin-left: auto;margin-right: auto;
+        }
+
+        p {
+            line-height: 1.6;font-size: 16px;border: 1px solid #000000;padding: 10px;background-color: #eee0cc88;text-align: center;
+        }
+
+        form {
+            max-width: 600px;margin: 0 auto;padding: 20px;border: 1px solid #000000;background-color: #eee0cc88;
+        }
+
+        label {
+            display: block;margin-top: 15px;font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;padding: 10px;margin-top: 5px;border: 1px solid #000000;box-sizing: border-box;font-family: "Times New Roman", serif;font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;padding: 10px 20px;background-color: #000000;color: white;border: none;cursor: pointer;font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #444444;
+        }
+        nav {
+        text-align: center;margin-bottom: 20px;
+    }
+
+    nav a {
+        display: inline-block;margin: 5px;padding: 10px 15px;background-color: #000000;color: white;text-decoration: none;border: 1px solid #000000;font-family: "Times New Roman", serif;
+    }
+
+    nav a:hover {
+        background-color: #444444;
+    }
+    body {
+        background-color: #ffffff;color: #000000;transition: 0.3s;
+    }
+    body.tema-escuro {
+        background-color: #121212;color: #ffffff;
+    }
+    #botaoTema {
+        display: block;margin: 20px auto;padding: 10px 20px;font-size: 16px;font-family: "Times New Roman", serif;background-color: #000000;color: #ffffff;border: none;cursor: pointer;
+    }
+    #botaoTema:hover {
+        background-color: #444444;
+    }
+    body.tema-escuro h1 {
+        background-color: #ffffff;color: #000000;
+    }
+    body.tema-escuro p {
+        background-color: #2b2b2b;color: #ffffff;border-color: #ffffff;
+    }
+     body.tema-escuro a {
+        background-color: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+    }
+        </style>
+
+</head>
+<button onclick="alternarTema()" id="botaoTema">
+    🌙 Tema Escuro
+</button>
+<body>
+<nav>
+    <a href="index.html">← Voltar para a Página Inicial</a>
+</nav>
+    <h1>Contato</h1>
+    <p>
+        Preencha o formulário abaixo para entrar em contato comigo.
+    </p>
+    <form id="formContato">
+
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome">
+
+
+        <label for="email">E-mail:</label>
+        <input type="text" id="email" name="email">
+
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+
+
+        <button type="submit">Enviar Mensagem</button>
+    </form>
+    <script>
+        // Seleciona o formulário pelo ID
+        const formulario = document.getElementById("formContato");
+
+        // Adiciona um evento ao enviar o formulário
+        formulario.addEventListener("submit", function(event) {
+
+            // Impede o envio real do formulário
+            event.preventDefault();
+
+            // Obtém os valores dos campos e remove espaços extras
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mensagem = document.getElementById("mensagem").value.trim();
+
+            // Verifica se todos os campos foram preenchidos
+            if (nome === "" || email === "" || mensagem === "") {
+                alert("Por favor, preencha todos os campos.");
+                return;
+            }
+
+            // Expressão regular para validar e-mail
+            const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Verifica se o e-mail possui formato correto
+            if (!emailValido.test(email)) {
+                alert("Por favor, informe um e-mail válido.");
+                return;
+            }
+
+            // Mensagem de sucesso
+            alert("Mensagem enviada com sucesso!");
+
+            // Limpa os campos do formulário
+            formulario.reset();
+        });
+    </script>
+
+
+<script>
+    const botaoTema = document.getElementById("botaoTema");
+    if (localStorage.getItem("tema") === "escuro") {
+        document.body.classList.add("tema-escuro");
+        botaoTema.textContent = "☀️ Tema Claro";
+    }
+
+
+    function alternarTema() {
+       
+        document.body.classList.toggle("tema-escuro");
+
+     
+        if (document.body.classList.contains("tema-escuro")) {
+
+            localStorage.setItem("tema", "escuro");
+
+
+            botaoTema.textContent = "☀️ Tema Claro";
+        } else {
+            localStorage.setItem("tema", "claro");
+            botaoTema.textContent = "🌙 Tema Escuro";
+        }
+    }
+</script>
+
+</body>
+</html>

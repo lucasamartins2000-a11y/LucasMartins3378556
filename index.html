@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial</title>
+   <Style> 
+    body {
+           margin: 20px;    font-family: "Times New Roman", serif;
+         
+        }
+        h1 {
+            color: #ffffff; font-size: 45px; border: 1px solid #000000; padding: 10px; background-color: #000000;font-family: "Times New Roman", serif;text-align: center;
+        }
+        
+        h2, h3, h4 {
+            color: #000000; font-size: 20px; border: 1px solid #000000; padding: 5px; background-color: #8a8989ce;font-family: "Times New Roman", serif;text-align: center;
+        }
+        p {
+            line-height: 1.6;font-size: 30px; border: 1px solid #000000; padding: 0px; background-color: #eee0cc88;font-family: "Times New Roman", serif;text-align: center;
+        }
+        img {
+            border: 2px solid #000000; padding: 5px; background-color: #00000046; display: block; margin-left: auto; margin-right: auto;
+        }
+    nav {
+        text-align: center;margin-bottom: 20px;
+    }
+
+    nav a {
+        display: inline-block;margin: 5px;padding: 10px 15px;background-color: #000000;color: white;text-decoration: none;border: 1px solid #000000;font-family: "Times New Roman", serif;
+    }
+
+    nav a:hover {
+        background-color: #444444;
+    }
+    body {
+        background-color: #ffffff;color: #000000;transition: 0.3s;
+    }
+    body.tema-escuro {
+        background-color: #121212;color: #ffffff;
+    }
+    #botaoTema {
+        display: block;margin: 20px auto;padding: 10px 20px;font-size: 16px;font-family: "Times New Roman", serif;background-color: #000000;color: #ffffff;border: none;cursor: pointer;
+    }
+    #botaoTema:hover {
+        background-color: #444444;
+    }
+    body.tema-escuro h1 {
+        background-color: #ffffff;color: #000000;
+    }
+    body.tema-escuro p {
+        background-color: #2b2b2b;color: #ffffff;border-color: #ffffff;
+    }
+     body.tema-escuro a {
+        background-color: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+    }
+        </style>
+
+</head>
+<button onclick="alternarTema()" id="botaoTema">
+    🌙 Tema Escuro
+</button>
+<body> <!--A estrutura do código é bem simples, o que me ajudou a organizar melhor, e também a manter um padrão visual entre as páginas, o que é algo que me agrada bastante-->
+<h1>Bem-vindo ao meu trabalho para Desenvolvimento Web</h1>
+<nav>
+   <a href="SoM.html">Sobre Mim</a>
+    <a href="Form.html">Formação</a>
+    <a href="Port.html">Portfólio</a>
+    <a href="Cont.html">Contato</a>
+</nav>
+    
+<img src="Lucas.png" alt="Lucas" title="Lucas" width="autopx" height="autopx"><br> <!-- Decidi colocar está imagem para deixar mais agradável ao acessar a página inicial-->
+<br><br>
+<script>
+    const botaoTema = document.getElementById("botaoTema");
+    if (localStorage.getItem("tema") === "escuro") {
+        document.body.classList.add("tema-escuro");
+        botaoTema.textContent = "☀️ Tema Claro";
+    }
+
+
+    function alternarTema() {
+       
+        document.body.classList.toggle("tema-escuro");
+
+     
+        if (document.body.classList.contains("tema-escuro")) {
+
+            localStorage.setItem("tema", "escuro");
+
+
+            botaoTema.textContent = "☀️ Tema Claro";
+        } else {
+            localStorage.setItem("tema", "claro");
+            botaoTema.textContent = "🌙 Tema Escuro";
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+
+    <style>
+        body {
+            margin: 20px;font-family: "Times New Roman", serif;background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #ffffff;font-size: 30px;border: 1px solid #000000;padding: 10px;background-color: #000000;text-align: center;
+        }
+
+        h2, h3, h4 {
+            color: #000000;font-size: 20px;border: 1px solid #000000;padding: 5px;background-color: #8a8989ce;text-align: center;
+        }
+
+        p {
+            line-height: 1.6;font-size: 16px;border: 1px solid #000000;padding: 10px;background-color: #eee0cc88;text-align: center;
+        }
+
+
+        .projeto {
+            max-width: 800px;margin: 20px auto;padding: 20px;border: 1px solid #000000;background-color: #eee0cc88;
+        }
+
+        .projeto h2 {
+            margin-top: 0;
+        }
+
+        .projeto a {
+            display: inline-block;
+            margin-top: 10px;padding: 8px 15px;background-color: #000000;color: white;text-decoration: none;
+        }
+
+        .projeto a:hover {
+            background-color: #444444;
+        }
+        nav {
+        text-align: center;margin-bottom: 20px;
+    }
+
+    nav a {
+        display: inline-block;margin: 5px;padding: 10px 15px;background-color: #000000;color: white;text-decoration: none;border: 1px solid #000000;font-family: "Times New Roman", serif;
+    }
+
+    nav a:hover {
+        background-color: #444444;
+    }
+    body {
+        background-color: #ffffff;color: #000000;transition: 0.3s;
+    }
+    body.tema-escuro {
+        background-color: #121212;color: #ffffff;
+    }
+    #botaoTema {
+        display: block;margin: 20px auto;padding: 10px 20px;font-size: 16px;font-family: "Times New Roman", serif;background-color: #000000;color: #ffffff;border: none;cursor: pointer;
+    }
+    #botaoTema:hover {
+        background-color: #444444;
+    }
+    body.tema-escuro h1 {
+        background-color: #ffffff;color: #000000;
+    }
+    body.tema-escuro p {
+        background-color: #2b2b2b;color: #ffffff;border-color: #ffffff;
+    }
+     body.tema-escuro a {
+        background-color: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+    }
+        </style>
+
+</head>
+<button onclick="alternarTema()" id="botaoTema">
+    🌙 Tema Escuro
+</button>
+<body>
+    <nav>
+    <a href="index.html">← Voltar para a Página Inicial</a>
+</nav>
+    <h1>Meu Portfólio</h1>
+    <p>
+        Nesta seção apresento alguns projetos e trabalhos desenvolvidos durante meus estudos em tecnologia e programação.
+    </p>
+    <!-- Projeto 1 -->
+    <div class="projeto">
+        <h2>Projeto: Currículo Online em HTML</h2>
+        <p>
+            Desenvolvimento de um site pessoal,
+            contendo informações sobre minha trajetória, formação, portfólio e contato.
+        </p>
+
+    </div>
+    <!-- Projeto 2 -->
+    <div class="projeto">
+        <h2>Projeto: Página Biográfica</h2>
+        <p>
+            Criação de uma página contando minha história, interesses em ciência,
+            tecnologia, ficção científica e programação.
+        </p>
+
+    </div>
+    <!-- Projeto 3 -->
+    <div class="projeto">
+        <h2>Projeto: Formulário de Contato</h2>
+        <p>
+            Implementação de um formulário com validação de campos,
+            verificação de e-mail e mensagem de confirmação.
+        </p>
+    </div>
+
+    <script>
+    const botaoTema = document.getElementById("botaoTema");
+    if (localStorage.getItem("tema") === "escuro") {
+        document.body.classList.add("tema-escuro");
+        botaoTema.textContent = "☀️ Tema Claro";
+    }
+
+
+    function alternarTema() {
+       
+        document.body.classList.toggle("tema-escuro");
+
+     
+        if (document.body.classList.contains("tema-escuro")) {
+
+            localStorage.setItem("tema", "escuro");
+
+
+            botaoTema.textContent = "☀️ Tema Claro";
+        } else {
+            localStorage.setItem("tema", "claro");
+            botaoTema.textContent = "🌙 Tema Escuro";
+        }
+    }
+</script>
+
+</body>
+</html>
